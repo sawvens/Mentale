@@ -1,0 +1,1007 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dossier de pré-évaluation — TDAH / TSA</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;0,9..144,700;1,9..144,500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#EEEEE8;
+    --paper-alt:#E4E4DA;
+    --card:#F7F7F2;
+    --ink:#1E241F;
+    --ink-soft:#4A5148;
+    --navy:#1B2430;
+    --teal:#2F6E63;
+    --teal-deep:#204A43;
+    --amber:#C98A3E;
+    --rose:#B25549;
+    --line:#CBCDC0;
+    --line-soft:#DBDCD1;
+    --radius:2px;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'IBM Plex Sans',sans-serif;
+    -webkit-font-smoothing:antialiased;
+    line-height:1.55;
+  }
+  ::selection{background:var(--amber);color:var(--navy);}
+  h1,h2,h3,h4{
+    font-family:'Fraunces',serif;
+    font-weight:600;
+    color:var(--navy);
+    margin:0 0 .5em;
+    letter-spacing:-.01em;
+  }
+  a{color:var(--teal-deep);}
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.14em;
+    text-transform:uppercase;
+    color:var(--teal-deep);
+    display:block;
+    margin-bottom:.6em;
+  }
+  p{margin:0 0 1em;}
+  button{font-family:inherit;cursor:pointer;}
+
+  /* ---------- Top bar : bandeau confidentiel permanent ---------- */
+  .safety-bar{
+    background:var(--navy);
+    color:var(--paper);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.03em;
+    text-align:center;
+    padding:.5rem 1rem;
+  }
+  .safety-bar strong{color:var(--amber);}
+
+  /* ---------- Dossier tabs nav ---------- */
+  .dossier-header{
+    background:var(--navy);
+    padding:1.4rem 1.2rem 0;
+  }
+  .dossier-title{
+    max-width:980px;
+    margin:0 auto 1.2rem;
+    color:var(--paper);
+    display:flex;
+    align-items:baseline;
+    justify-content:space-between;
+    gap:1rem;
+    flex-wrap:wrap;
+  }
+  .dossier-title h1{
+    color:var(--paper);
+    font-size:1.5rem;
+    margin:0;
+  }
+  .dossier-title .ref{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    color:#9AA6AE;
+    letter-spacing:.06em;
+  }
+  nav.tabs{
+    max-width:980px;
+    margin:0 auto;
+    display:flex;
+    gap:.35rem;
+    overflow-x:auto;
+    scrollbar-width:none;
+  }
+  nav.tabs::-webkit-scrollbar{display:none;}
+  nav.tabs button{
+    position:relative;
+    flex:0 0 auto;
+    background:var(--paper-alt);
+    color:var(--ink-soft);
+    border:none;
+    padding:.75rem 1.1rem .65rem;
+    font-family:'IBM Plex Sans',sans-serif;
+    font-weight:600;
+    font-size:.85rem;
+    clip-path:polygon(10px 0,100% 0,100% 100%,0 100%,0 10px);
+    transition:background .15s ease,color .15s ease;
+    white-space:nowrap;
+  }
+  nav.tabs button:hover{background:#EFEFE6;}
+  nav.tabs button.active{
+    background:var(--paper);
+    color:var(--navy);
+  }
+  nav.tabs button .num{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    color:var(--teal-deep);
+    margin-right:.4em;
+  }
+
+  main{
+    max-width:980px;
+    margin:0 auto;
+    padding:2.2rem 1.2rem 5rem;
+  }
+  .panel{display:none;}
+  .panel.active{display:block;animation:fade .25s ease;}
+  @keyframes fade{from{opacity:0;transform:translateY(4px);}to{opacity:1;transform:none;}}
+
+  .card{
+    background:var(--card);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    padding:1.6rem 1.7rem;
+    margin-bottom:1.4rem;
+  }
+  .card + .card{margin-top:1.4rem;}
+
+  /* ---------- Signature element : le tampon ---------- */
+  .stamp{
+    display:inline-flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    width:150px;height:150px;
+    border:3px solid var(--rose);
+    border-radius:50%;
+    outline:1px solid var(--rose);
+    outline-offset:5px;
+    color:var(--rose);
+    text-align:center;
+    transform:rotate(-9deg);
+    mix-blend-mode:multiply;
+    font-family:'IBM Plex Mono',monospace;
+    text-transform:uppercase;
+    letter-spacing:.05em;
+    font-size:.62rem;
+    line-height:1.35;
+    padding:.5rem;
+    flex-shrink:0;
+  }
+  .stamp b{font-size:.85rem;display:block;margin-bottom:.25rem;font-family:'IBM Plex Mono',monospace;}
+  .hero{
+    display:flex;
+    gap:2rem;
+    align-items:flex-start;
+    flex-wrap:wrap;
+    margin-bottom:1rem;
+  }
+  .hero-text{flex:1 1 380px;min-width:280px;}
+  .hero h2{font-size:1.9rem;}
+
+  .steps{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+    gap:1rem;
+    margin-top:1.2rem;
+  }
+  .step{
+    border-left:2px solid var(--teal);
+    padding:.2rem 0 .2rem 1rem;
+  }
+  .step .n{
+    font-family:'IBM Plex Mono',monospace;
+    color:var(--teal-deep);
+    font-size:.75rem;
+    letter-spacing:.08em;
+  }
+  .step h4{font-size:1rem;margin:.2rem 0 .3rem;}
+  .step p{font-size:.9rem;color:var(--ink-soft);margin:0;}
+
+  .callout{
+    border:1px solid var(--line);
+    border-left:4px solid var(--rose);
+    background:#F3EDE9;
+    padding:1rem 1.2rem;
+    font-size:.92rem;
+    border-radius:var(--radius);
+  }
+  .callout.teal{border-left-color:var(--teal);background:#EBF1EE;}
+  .callout.amber{border-left-color:var(--amber);background:#F5EEE1;}
+  .callout b{color:var(--navy);}
+
+  /* ---------- Quiz ---------- */
+  .quiz-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.75rem;
+    color:var(--ink-soft);
+    margin-bottom:1rem;
+    border-bottom:1px solid var(--line);
+    padding-bottom:.6rem;
+  }
+  .progress-track{
+    height:4px;background:var(--line-soft);border-radius:2px;overflow:hidden;
+    margin:.4rem 0 1.6rem;
+  }
+  .progress-fill{height:100%;background:var(--teal);width:0%;transition:width .2s ease;}
+
+  .q{
+    padding:1.2rem 0;
+    border-bottom:1px solid var(--line-soft);
+  }
+  .q:last-of-type{border-bottom:none;}
+  .q .q-domain{
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.68rem;
+    text-transform:uppercase;
+    letter-spacing:.08em;
+    color:var(--teal-deep);
+    display:block;
+    margin-bottom:.4rem;
+  }
+  .q p.q-text{font-size:1rem;font-weight:500;color:var(--navy);margin-bottom:.7rem;}
+  .options{display:flex;gap:.5rem;flex-wrap:wrap;}
+  .options label{
+    flex:1 1 auto;
+    min-width:110px;
+    text-align:center;
+    border:1px solid var(--line);
+    background:var(--paper);
+    padding:.55rem .5rem;
+    font-size:.82rem;
+    border-radius:var(--radius);
+    cursor:pointer;
+    transition:all .12s ease;
+    color:var(--ink-soft);
+  }
+  .options input{position:absolute;opacity:0;pointer-events:none;}
+  .options label:hover{border-color:var(--teal);color:var(--ink);}
+  .options input:checked + span{color:var(--paper);}
+  .options label:has(input:checked){
+    background:var(--teal-deep);
+    border-color:var(--teal-deep);
+    color:var(--paper);
+  }
+
+  .btn{
+    display:inline-block;
+    background:var(--navy);
+    color:var(--paper);
+    border:none;
+    padding:.75rem 1.5rem;
+    font-weight:600;
+    font-size:.9rem;
+    border-radius:var(--radius);
+    letter-spacing:.01em;
+  }
+  .btn:hover{background:var(--teal-deep);}
+  .btn.ghost{
+    background:transparent;
+    color:var(--navy);
+    border:1px solid var(--navy);
+  }
+  .btn.ghost:hover{background:var(--navy);color:var(--paper);}
+  .btn:disabled{opacity:.4;cursor:not-allowed;}
+  .actions{display:flex;gap:.7rem;margin-top:1.4rem;flex-wrap:wrap;}
+
+  /* ---------- Résultats ---------- */
+  .score-block{
+    display:flex;
+    gap:1.6rem;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .score-dial{
+    width:110px;height:110px;border-radius:50%;
+    border:8px solid var(--line-soft);
+    display:flex;align-items:center;justify-content:center;
+    flex-direction:column;
+    flex-shrink:0;
+    font-family:'IBM Plex Mono',monospace;
+  }
+  .score-dial .val{font-size:1.6rem;font-weight:600;color:var(--navy);}
+  .score-dial .max{font-size:.68rem;color:var(--ink-soft);}
+  .band-tag{
+    display:inline-block;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    letter-spacing:.05em;
+    text-transform:uppercase;
+    padding:.25rem .6rem;
+    border-radius:var(--radius);
+    margin-bottom:.5rem;
+  }
+  .band-low{background:#DFE9E2;color:var(--teal-deep);}
+  .band-mid{background:#F2E4CB;color:#8A5F1F;}
+  .band-high{background:#F1DAD4;color:var(--rose);}
+
+  table.docs{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.9rem;}
+  table.docs th,table.docs td{
+    text-align:left;padding:.55rem .6rem;border-bottom:1px solid var(--line-soft);
+    vertical-align:top;
+  }
+  table.docs th{
+    font-family:'IBM Plex Mono',monospace;font-size:.7rem;text-transform:uppercase;
+    letter-spacing:.06em;color:var(--teal-deep);
+  }
+
+  .res-list{padding-left:1.2rem;}
+  .res-list li{margin-bottom:.6rem;font-size:.92rem;}
+  .res-list .org{font-weight:600;color:var(--navy);}
+
+  details.acc{
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    margin-bottom:.7rem;
+    background:var(--card);
+  }
+  details.acc summary{
+    padding:.85rem 1rem;
+    cursor:pointer;
+    font-weight:600;
+    color:var(--navy);
+    list-style:none;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+  }
+  details.acc summary::-webkit-details-marker{display:none;}
+  details.acc summary::after{content:"+";font-family:'IBM Plex Mono',monospace;color:var(--teal-deep);}
+  details.acc[open] summary::after{content:"–";}
+  details.acc .acc-body{padding:0 1rem 1rem;font-size:.9rem;color:var(--ink-soft);}
+
+  footer{
+    text-align:center;
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.72rem;
+    color:var(--ink-soft);
+    padding:2rem 1rem 3rem;
+  }
+
+  .summary-out{
+    background:var(--navy);
+    color:var(--paper);
+    padding:1.2rem 1.4rem;
+    border-radius:var(--radius);
+    font-family:'IBM Plex Mono',monospace;
+    font-size:.82rem;
+    white-space:pre-wrap;
+    line-height:1.6;
+  }
+  .empty-note{
+    color:var(--ink-soft);
+    font-style:italic;
+    font-size:.9rem;
+  }
+
+  @media(max-width:640px){
+    .dossier-title h1{font-size:1.2rem;}
+    .hero{gap:1.2rem;}
+    .stamp{width:120px;height:120px;font-size:.55rem;}
+    .stamp b{font-size:.72rem;}
+  }
+
+  @media print{
+    .safety-bar, .dossier-header, .actions, footer{display:none;}
+    .panel{display:block !important;}
+    nav.tabs{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<div class="safety-bar">⚠ <strong>Cet outil ne pose aucun diagnostic.</strong> Il aide seulement à préparer un échange avec un professionnel de santé.</div>
+
+<header class="dossier-header">
+  <div class="dossier-title">
+    <h1>Dossier de pré-évaluation — TDAH / TSA</h1>
+    <span class="ref">DOC. À USAGE PERSONNEL — NON MÉDICAL</span>
+  </div>
+  <nav class="tabs" id="tabs">
+    <button data-panel="accueil" class="active"><span class="num">00</span>Accueil</button>
+    <button data-panel="tdah"><span class="num">01</span>Test TDAH</button>
+    <button data-panel="tsa"><span class="num">02</span>Test TSA</button>
+    <button data-panel="doc"><span class="num">03</span>Documentation</button>
+    <button data-panel="resultats"><span class="num">04</span>Mes résultats</button>
+  </nav>
+</header>
+
+<main>
+
+  <!-- ============ PANEL ACCUEIL ============ -->
+  <section class="panel active" id="panel-accueil">
+    <div class="card hero">
+      <div class="stamp"><b>Pré-évaluation</b>ne remplace pas<br>un avis médical</div>
+      <div class="hero-text">
+        <span class="eyebrow">Pourquoi ce dossier existe</span>
+        <h2>Se repérer avant d'en parler à un professionnel</h2>
+        <p>Ce site rassemble deux questionnaires d'auto-observation (inspirés d'échelles utilisées en clinique, adaptés ici sous une forme non officielle), une documentation de fond sur le TDAH et le TSA chez l'adulte, et un espace pour préparer ce que vous direz à un médecin ou un psychologue.</p>
+        <p>Rien ici ne constitue un diagnostic. Un diagnostic de TDAH ou de trouble du spectre de l'autisme (TSA) ne peut être posé que par un professionnel de santé formé, au terme d'un entretien clinique structuré — souvent complété par des informations sur votre enfance, votre entourage, et parfois des tests standardisés réalisés en cabinet.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Mode d'emploi</span>
+      <h3>Trois étapes, dans l'ordre</h3>
+      <div class="steps">
+        <div class="step">
+          <span class="n">01 — Observer</span>
+          <h4>Faire les deux tests</h4>
+          <p>Répondez avec sincérité, en pensant à votre fonctionnement habituel — pas seulement à un jour difficile. 48 questions au total (24 par test) : comptez 15 à 20 minutes pour les deux.</p>
+        </div>
+        <div class="step">
+          <span class="n">02 — Comprendre</span>
+          <h4>Lire la documentation</h4>
+          <p>Les scores seuls ne veulent pas dire grand-chose. La documentation explique ce que ces troubles recouvrent réellement, et ce qui peut leur ressembler sans en être.</p>
+        </div>
+        <div class="step">
+          <span class="n">03 — Consulter</span>
+          <h4>En parler à un professionnel</h4>
+          <p>L'onglet « Mes résultats » génère un résumé imprimable à apporter en consultation — un point de départ pour la discussion, pas une conclusion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Limites à garder en tête</span>
+      <div class="callout">
+        <p><b>Un score élevé ne prouve rien, un score bas non plus.</b> Les auto-questionnaires ont un taux non négligeable de faux positifs et de faux négatifs. Ils sont influencés par la fatigue, l'anxiété, la dépression, le manque de sommeil, une charge de travail élevée, ou simplement la façon dont une personne se perçoit. Le camouflage (« masking »), fréquent notamment chez les femmes et les personnes diagnostiquées tardivement, peut aussi faire sous-estimer des signes réels.</p>
+        <p style="margin-bottom:0">Ce dossier est un point de départ pour l'introspection, pas un point d'arrivée pour la conclusion.</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <span class="eyebrow">Sources et inspiration</span>
+      <p style="font-size:.88rem;color:var(--ink-soft);margin:0">Les questionnaires proposés ici s'inspirent librement, dans leur esprit et leurs domaines explorés, d'échelles reconnues en clinique adulte — notamment l'<em>Adult ADHD Self-Report Scale</em> (ASRS-v1.1, développée avec l'OMS) pour le TDAH, et l'<em>Autism-Spectrum Quotient</em> (AQ, Baron-Cohen et al.) pour le TSA. Pour couvrir davantage de nuances, chaque test a été étendu à 24 questions réparties en sous-échelles (2 pour le TDAH, 6 pour le TSA), avec un score détaillé par domaine en plus du score global. Il ne s'agit pas d'une reproduction de ces outils protégés, mais d'une adaptation informelle et non validée à but pédagogique. Pour une passation standardisée et cotée dans les règles, ces échelles doivent être administrées par un professionnel.</p>
+    </div>
+  </section>
+
+  <!-- ============ PANEL TDAH ============ -->
+  <section class="panel" id="panel-tdah">
+    <div class="card">
+      <span class="eyebrow">Questionnaire 01</span>
+      <h2>Signes d'inattention, d'hyperactivité et d'impulsivité</h2>
+      <p style="font-size:.9rem;color:var(--ink-soft)">24 questions, réparties en deux sous-échelles (inattention / hyperactivité-impulsivité) pour un résultat plus détaillé. Répondez selon votre fonctionnement des <b>6 derniers mois</b>, dans votre vie quotidienne (travail, études, maison) — pas seulement au travail. Comptez 8 à 10 minutes.</p>
+    </div>
+
+    <div class="card">
+      <div class="quiz-meta">
+        <span id="tdah-progress-label">Question 0 / 24</span>
+        <span>Échelle 0–4</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="tdah-progress-fill"></div></div>
+      <form id="tdah-form"></form>
+      <div class="actions">
+        <button type="button" class="btn" id="tdah-submit" disabled>Voir mon résultat</button>
+        <button type="button" class="btn ghost" id="tdah-reset">Effacer mes réponses</button>
+      </div>
+    </div>
+
+    <div class="card" id="tdah-result" style="display:none"></div>
+  </section>
+
+  <!-- ============ PANEL TSA ============ -->
+  <section class="panel" id="panel-tsa">
+    <div class="card">
+      <span class="eyebrow">Questionnaire 02</span>
+      <h2>Traits liés au spectre de l'autisme</h2>
+      <p style="font-size:.9rem;color:var(--ink-soft)">24 questions, réparties en six sous-domaines (communication sociale, interactions, intérêts restreints, flexibilité/routines, sensoriel, imagination). Répondez selon la façon dont vous fonctionnez <b>en général</b>, pas dans une situation exceptionnelle. Comptez 8 à 10 minutes.</p>
+    </div>
+
+    <div class="card">
+      <div class="quiz-meta">
+        <span id="tsa-progress-label">Question 0 / 24</span>
+        <span>Échelle 4 points</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="tsa-progress-fill"></div></div>
+      <form id="tsa-form"></form>
+      <div class="actions">
+        <button type="button" class="btn" id="tsa-submit" disabled>Voir mon résultat</button>
+        <button type="button" class="btn ghost" id="tsa-reset">Effacer mes réponses</button>
+      </div>
+    </div>
+
+    <div class="card" id="tsa-result" style="display:none"></div>
+  </section>
+
+  <!-- ============ PANEL DOCUMENTATION ============ -->
+  <section class="panel" id="panel-doc">
+    <div class="card">
+      <span class="eyebrow">Documentation</span>
+      <h2>Comprendre avant de conclure</h2>
+      <p style="font-size:.9rem;color:var(--ink-soft)">Un résumé pédagogique, pas un manuel médical. Il ne remplace ni les critères diagnostiques officiels, ni l'avis d'un professionnel.</p>
+    </div>
+
+    <details class="acc" open>
+      <summary>Le TDAH chez l'adulte, en bref</summary>
+      <div class="acc-body">
+        <p>Le trouble du déficit de l'attention avec ou sans hyperactivité regroupe trois familles de manifestations : des difficultés à maintenir l'attention et à s'organiser (oublis, tâches inachevées, procrastination, perte d'objets), une agitation motrice ou intérieure (difficulté à rester en place, sensation de tension interne), et de l'impulsivité (couper la parole, décisions rapides peu réfléchies, difficulté à attendre).</p>
+        <p>Chez l'adulte, l'hyperactivité visible de l'enfance s'exprime souvent différemment : agitation intérieure, pensées qui s'emballent, besoin constant de stimulation, plutôt qu'une agitation motrice franche. Beaucoup d'adultes TDAH ont développé des stratégies de compensation qui masquent une partie des difficultés, au prix d'une fatigue importante.</p>
+        <p style="margin-bottom:0">Pour qu'un diagnostic soit posé, les signes doivent être présents depuis l'enfance (même si le diagnostic est tardif), toucher plusieurs domaines de vie (travail, relations, maison), et causer une gêne réelle — pas seulement figurer sur une liste de symptômes.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Le TSA chez l'adulte, en bref</summary>
+      <div class="acc-body">
+        <p>Le trouble du spectre de l'autisme se caractérise par des différences dans la communication et les interactions sociales (lecture des codes implicites, réciprocité de la conversation, gestion du contact visuel ou des expressions), et par des comportements, intérêts ou routines restreints et répétitifs (besoin de prévisibilité, intérêts très approfondis, sensibilités sensorielles au bruit, à la lumière ou aux textures).</p>
+        <p>« Spectre » signifie que l'expression varie énormément d'une personne à l'autre, et que l'intensité des difficultés dépend beaucoup du contexte. De nombreux adultes, en particulier des femmes, ont appris à « camoufler » ces traits en observant et en imitant les comportements sociaux attendus (masking) — ce qui retarde souvent le diagnostic et s'accompagne d'un épuisement chronique.</p>
+        <p style="margin-bottom:0">Comme pour le TDAH, les traits doivent être présents depuis le développement précoce et avoir un impact concret sur le fonctionnement quotidien pour qu'un diagnostic soit posé.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Pourquoi TDAH et TSA sont souvent confondus ou associés</summary>
+      <div class="acc-body">
+        <p>Les deux troubles font partie des troubles du neurodéveloppement et partagent des terrains communs : difficultés attentionnelles, sensibilités sensorielles, régulation émotionnelle plus intense, fatigue liée aux efforts de compensation. Une part significative des adultes diagnostiqués TSA présente aussi des critères de TDAH, et inversement — c'est pourquoi une évaluation sérieuse explore généralement les deux pistes plutôt qu'une seule.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Ce qui peut ressembler à un TDAH ou un TSA sans en être</summary>
+      <div class="acc-body">
+        <table class="docs">
+          <tr><th>Peut mimer</th><th>Exemple</th></tr>
+          <tr><td>Anxiété</td><td>Difficultés de concentration, évitement social, besoin de contrôle</td></tr>
+          <tr><td>Dépression / épuisement</td><td>Ralentissement, oublis, perte de motivation, retrait social</td></tr>
+          <tr><td>Troubles du sommeil</td><td>Inattention, irritabilité, temps de réaction ralenti</td></tr>
+          <tr><td>Troubles thyroïdiens</td><td>Fatigue, agitation ou ralentissement, troubles de concentration</td></tr>
+          <tr><td>Haut potentiel intellectuel</td><td>Ennui scolaire, hypersensibilité, sentiment de décalage social</td></tr>
+          <tr><td>Stress post-traumatique</td><td>Hypervigilance, difficultés de concentration, évitement</td></tr>
+        </table>
+        <p style="margin-bottom:0">C'est précisément pour démêler ces pistes qu'un entretien clinique est nécessaire — un questionnaire en ligne ne peut pas faire ce travail de distinction.</p>
+      </div>
+    </details>
+
+    <details class="acc">
+      <summary>Comment se déroule une évaluation en France</summary>
+      <div class="acc-body">
+        <ol style="padding-left:1.1rem;margin:0">
+          <li style="margin-bottom:.5rem"><b>Premier contact :</b> médecin généraliste, qui peut orienter vers un spécialiste.</li>
+          <li style="margin-bottom:.5rem"><b>Pour le TDAH :</b> psychiatre ou neuropsychologue formé, entretien clinique structuré, parfois questionnaires standardisés cotés (comme l'ASRS complet) et recueil d'éléments sur l'enfance.</li>
+          <li style="margin-bottom:.5rem"><b>Pour le TSA :</b> psychiatre spécialisé ou équipe pluridisciplinaire, parfois via un Centre Ressources Autisme (CRA) pour les situations complexes ; outils comme l'ADOS ou l'ADI-R utilisés en cabinet.</li>
+          <li style="margin-bottom:0"><b>Délais :</b> souvent longs (plusieurs mois), notamment pour les CRA réservés aux cas complexes — un médecin traitant ou un psychiatre libéral peut parfois évaluer plus rapidement.</li>
+        </ol>
+      </div>
+    </details>
+
+    <div class="card" style="margin-top:1.4rem">
+      <span class="eyebrow">Ressources en France</span>
+      <ul class="res-list">
+        <li><span class="org">HyperSupers – TDAH France</span> — association de référence sur le TDAH (enfants et adultes), ressources et annuaire de professionnels. <em>tdah-france.fr</em></li>
+        <li><span class="org">GNCRA</span> — portail national des Centres Ressources Autisme, pour trouver le centre de votre région. <em>gncra.fr</em></li>
+        <li><span class="org">Maison de l'autisme</span> — portail public d'information et d'orientation sur l'autisme. <em>maisondelautisme.gouv.fr</em></li>
+        <li><span class="org">Autisme France</span> — fédération d'associations de familles et de personnes autistes. <em>autisme-france.fr</em></li>
+        <li><span class="org">Mon Parcours Handicap</span> — démarches MDPH, reconnaissance et aménagements. <em>monparcourshandicap.gouv.fr</em></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ============ PANEL RESULTATS ============ -->
+  <section class="panel" id="panel-resultats">
+    <div class="card">
+      <span class="eyebrow">Synthèse</span>
+      <h2>Mes résultats</h2>
+      <p style="font-size:.9rem;color:var(--ink-soft)">Cette page rassemble vos deux scores et prépare un résumé à apporter à une consultation. Les données restent uniquement dans votre navigateur — rien n'est envoyé où que ce soit.</p>
+    </div>
+
+    <div class="card" id="res-tdah-summary"></div>
+    <div class="card" id="res-tsa-summary"></div>
+
+    <div class="card">
+      <span class="eyebrow">À apporter en consultation</span>
+      <h3>Résumé pour votre professionnel de santé</h3>
+      <div class="summary-out" id="summary-output">Complétez au moins un des deux questionnaires pour générer ce résumé.</div>
+      <div class="actions">
+        <button type="button" class="btn" id="print-btn">Imprimer / enregistrer en PDF</button>
+        <button type="button" class="btn ghost" id="clear-all-btn">Réinitialiser tout le dossier</button>
+      </div>
+    </div>
+
+    <div class="callout amber">
+      <p style="margin-bottom:0"><b>Rappel :</b> ce résumé décrit un ressenti à un instant donné, pas un diagnostic. Présentez-le à votre médecin comme un support de discussion, en restant ouvert à ce que l'entretien clinique révèle autre chose.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  DOSSIER DE PRÉ-ÉVALUATION — OUTIL ÉDUCATIF, NE POSE AUCUN DIAGNOSTIC — DERNIÈRE RÉVISION : AOÛT 2026
+</footer>
+
+<script>
+/* ============================================================
+   NAVIGATION ENTRE ONGLETS
+   ============================================================ */
+const tabButtons = document.querySelectorAll('#tabs button');
+const panels = document.querySelectorAll('.panel');
+function showPanel(name){
+  panels.forEach(p => p.classList.toggle('active', p.id === 'panel-' + name));
+  tabButtons.forEach(b => b.classList.toggle('active', b.dataset.panel === name));
+  window.scrollTo({top:0, behavior:'smooth'});
+  if(name === 'resultats') renderResults();
+}
+tabButtons.forEach(b => b.addEventListener('click', () => showPanel(b.dataset.panel)));
+
+/* ============================================================
+   DONNÉES DES QUESTIONNAIRES
+   ============================================================ */
+const LIKERT5 = ["Jamais","Rarement","Parfois","Souvent","Très souvent"];
+
+const TDAH_ITEMS = [
+  // ---- Inattention (12) ----
+  {category:"inattention", domain:"Attention aux détails", text:"Je fais des erreurs d'inattention dans des tâches que je maîtrise pourtant bien."},
+  {category:"inattention", domain:"Organisation", text:"J'ai du mal à organiser une tâche ou une activité qui comporte plusieurs étapes."},
+  {category:"inattention", domain:"Suivi des tâches", text:"Je laisse des tâches inachevées une fois que la nouveauté ou l'intérêt initial est passé."},
+  {category:"inattention", domain:"Concentration soutenue", text:"J'ai du mal à rester concentré·e pendant une réunion, une lecture ou une conversation longue."},
+  {category:"inattention", domain:"Oublis du quotidien", text:"J'oublie des rendez-vous, des factures à payer ou des objets que je devais rapporter."},
+  {category:"inattention", domain:"Distraction", text:"Je suis facilement distrait·e par des bruits, des pensées ou des stimuli extérieurs sans rapport avec ce que je fais."},
+  {category:"inattention", domain:"Évitement de l'effort mental", text:"J'évite ou je retarde les tâches qui demandent un effort mental soutenu (rapport à rédiger, formulaire à remplir)."},
+  {category:"inattention", domain:"Objets égarés", text:"Je perds souvent des objets nécessaires au quotidien (clés, lunettes, papiers, téléphone)."},
+  {category:"inattention", domain:"Suivi d'instructions", text:"J'ai du mal à suivre des instructions jusqu'au bout sans me déconcentrer en cours de route."},
+  {category:"inattention", domain:"Écoute active", text:"On me fait remarquer que je semble ailleurs quand on me parle directement."},
+  {category:"inattention", domain:"Rêverie", text:"Je me laisse absorber par mes propres pensées au point de perdre le fil de ce que je faisais."},
+  {category:"inattention", domain:"Respect des délais", text:"J'ai du mal à respecter des délais malgré une réelle volonté de bien faire."},
+  // ---- Hyperactivité / impulsivité (12) ----
+  {category:"hyperactivite", domain:"Agitation intérieure", text:"Je ressens une agitation intérieure ou une nervosité même quand rien ne le justifie autour de moi."},
+  {category:"hyperactivite", domain:"Difficulté à rester assis·e", text:"J'ai du mal à rester assis·e longtemps, je bouge les jambes, je me lève sans raison précise."},
+  {category:"hyperactivite", domain:"Besoin de stimulation", text:"J'ai besoin d'être constamment occupé·e, comme si j'étais « poussé·e par un moteur »."},
+  {category:"hyperactivite", domain:"Impulsivité verbale", text:"Je coupe la parole ou je termine les phrases des autres avant qu'ils aient fini."},
+  {category:"hyperactivite", domain:"Impatience", text:"J'ai du mal à attendre mon tour, en file ou dans une conversation de groupe."},
+  {category:"hyperactivite", domain:"Décisions impulsives", text:"Je prends des décisions rapides (achats, engagements) que je regrette ensuite."},
+  {category:"hyperactivite", domain:"Verbosité", text:"On me dit que je parle beaucoup, parfois plus que ce que la situation sociale demande."},
+  {category:"hyperactivite", domain:"Difficulté à se détendre", text:"J'ai du mal à me détendre ou à faire des activités calmes sans culpabiliser de « ne rien faire »."},
+  {category:"hyperactivite", domain:"Intrusion dans l'activité d'autrui", text:"J'interromps ou je m'immisce dans les activités ou conversations des autres sans y être invité·e."},
+  {category:"hyperactivite", domain:"Changements d'activité", text:"Je passe souvent d'une activité à une autre sans terminer la précédente."},
+  {category:"hyperactivite", domain:"Tolérance à l'attente", text:"Je ressens une impatience forte dans les files d'attente ou les embouteillages."},
+  {category:"hyperactivite", domain:"Réflexion avant action", text:"J'agis avant d'avoir vraiment réfléchi aux conséquences de mes actes."},
+];
+const TDAH_CATEGORY_LABELS = {inattention:"Inattention", hyperactivite:"Hyperactivité / impulsivité"};
+
+// Items inspirés librement de l'esprit de l'AQ-10 / RAADS, adaptation informelle non validée.
+// autismSide: "agree" = 1 point si accord, "disagree" = 1 point si désaccord.
+const TSA_OPTIONS = ["D'accord totalement","D'accord plutôt","Pas d'accord plutôt","Pas d'accord totalement"];
+const TSA_CATEGORY_LABELS = {
+  communication:"Communication sociale",
+  interaction:"Interactions / réciprocité",
+  interets:"Intérêts restreints",
+  flexibilite:"Flexibilité / routines",
+  sensoriel:"Sensibilité sensorielle",
+  imagination:"Imagination / théorie de l'esprit",
+};
+const TSA_ITEMS = [
+  // ---- Communication sociale (4) ----
+  {category:"communication", domain:"Communication sociale", text:"J'ai souvent du mal à deviner ce que quelqu'un veut dire s'il ne le dit pas clairement.", autismSide:"agree"},
+  {category:"communication", domain:"Communication sociale", text:"Je trouve facile d'engager une conversation de « small talk » avec quelqu'un que je ne connais pas.", autismSide:"disagree"},
+  {category:"communication", domain:"Communication sociale", text:"Maintenir un contact visuel naturel pendant une conversation me demande un effort conscient.", autismSide:"agree"},
+  {category:"communication", domain:"Communication sociale", text:"J'ajuste facilement mon ton, mon humour ou mon vocabulaire selon la personne à qui je parle.", autismSide:"disagree"},
+  // ---- Interactions / réciprocité (4) ----
+  {category:"interaction", domain:"Interactions / réciprocité", text:"Je préfère généralement les activités solitaires aux activités de groupe.", autismSide:"agree"},
+  {category:"interaction", domain:"Interactions / réciprocité", text:"Je sais généralement dire si une personne qui m'écoute commence à s'ennuyer.", autismSide:"disagree"},
+  {category:"interaction", domain:"Interactions / réciprocité", text:"Entretenir des amitiés dans la durée me demande un effort conscient, sans quoi le lien s'étiole.", autismSide:"agree"},
+  {category:"interaction", domain:"Interactions / réciprocité", text:"Je trouve facile de rejoindre une conversation de groupe déjà en cours.", autismSide:"disagree"},
+  // ---- Intérêts restreints (4) ----
+  {category:"interets", domain:"Intérêts restreints", text:"Je me passionne pour un sujet au point d'y consacrer énormément de temps, en négligeant parfois le reste.", autismSide:"agree"},
+  {category:"interets", domain:"Intérêts restreints", text:"Je remarque souvent des motifs ou des détails que les autres ne remarquent pas.", autismSide:"agree"},
+  {category:"interets", domain:"Intérêts restreints", text:"Je passe facilement d'un centre d'intérêt à un autre sans m'y attarder longtemps.", autismSide:"disagree"},
+  {category:"interets", domain:"Intérêts restreints", text:"J'ai besoin d'en savoir le maximum sur un sujet qui m'intéresse avant de me sentir satisfait·e.", autismSide:"agree"},
+  // ---- Flexibilité / routines (4) ----
+  {category:"flexibilite", domain:"Flexibilité / routines", text:"Un changement imprévu dans mes plans ou ma routine me perturbe plus que la plupart des gens.", autismSide:"agree"},
+  {category:"flexibilite", domain:"Flexibilité / routines", text:"Je m'adapte facilement à un changement de programme de dernière minute.", autismSide:"disagree"},
+  {category:"flexibilite", domain:"Flexibilité / routines", text:"Je suis des routines précises (trajet, ordre des tâches) et je suis contrarié·e si elles sont interrompues.", autismSide:"agree"},
+  {category:"flexibilite", domain:"Flexibilité / routines", text:"J'aime essayer de nouvelles façons de faire les choses, sans avoir besoin d'un plan précis.", autismSide:"disagree"},
+  // ---- Sensoriel (4) ----
+  {category:"sensoriel", domain:"Sensibilité sensorielle", text:"Certains sons, lumières ou textures me dérangent au point de devoir les éviter activement.", autismSide:"agree"},
+  {category:"sensoriel", domain:"Sensibilité sensorielle", text:"Je suis à l'aise dans les environnements bruyants et très stimulants (foule, grand magasin, concert).", autismSide:"disagree"},
+  {category:"sensoriel", domain:"Sensibilité sensorielle", text:"Je remarque immédiatement une odeur ou un bruit que personne d'autre autour de moi ne semble remarquer.", autismSide:"agree"},
+  {category:"sensoriel", domain:"Sensibilité sensorielle", text:"Certains vêtements, étiquettes ou textures me sont difficiles à supporter toute une journée.", autismSide:"agree"},
+  // ---- Imagination / théorie de l'esprit (4) ----
+  {category:"imagination", domain:"Imagination / théorie de l'esprit", text:"Quand je lis une histoire, j'imagine facilement ce que ressentent les personnages.", autismSide:"disagree"},
+  {category:"imagination", domain:"Imagination / théorie de l'esprit", text:"J'ai du mal à saisir les sous-entendus ou les intentions cachées derrière une blague ou une remarque.", autismSide:"agree"},
+  {category:"imagination", domain:"Imagination / théorie de l'esprit", text:"Enfant, j'improvisais facilement des jeux de rôle ou des histoires inventées avec d'autres.", autismSide:"disagree"},
+  {category:"imagination", domain:"Imagination / théorie de l'esprit", text:"Je préfère des règles et des échanges explicites plutôt que de devoir deviner les non-dits sociaux.", autismSide:"agree"},
+];
+
+/* ============================================================
+   MOTEUR DE QUESTIONNAIRE GÉNÉRIQUE
+   ============================================================ */
+function buildQuiz(items, options, formEl, storageKeyPrefix, onProgress){
+  formEl.innerHTML = '';
+  items.forEach((item, i) => {
+    const qDiv = document.createElement('div');
+    qDiv.className = 'q';
+    const optsHtml = options.map((opt, oi) => `
+      <label>
+        <input type="radio" name="q${i}" value="${oi}">
+        <span>${opt}</span>
+      </label>`).join('');
+    qDiv.innerHTML = `
+      <span class="q-domain">${item.domain}</span>
+      <p class="q-text">${i+1}. ${item.text}</p>
+      <div class="options">${optsHtml}</div>
+    `;
+    formEl.appendChild(qDiv);
+  });
+  formEl.addEventListener('change', onProgress);
+}
+
+function getAnswers(formEl, count){
+  const answers = [];
+  for(let i=0;i<count;i++){
+    const checked = formEl.querySelector(`input[name="q${i}"]:checked`);
+    answers.push(checked ? parseInt(checked.value) : null);
+  }
+  return answers;
+}
+
+/* ---------- TDAH quiz wiring ---------- */
+const tdahForm = document.getElementById('tdah-form');
+const tdahSubmit = document.getElementById('tdah-submit');
+const tdahProgressFill = document.getElementById('tdah-progress-fill');
+const tdahProgressLabel = document.getElementById('tdah-progress-label');
+
+function tdahProgress(){
+  const answers = getAnswers(tdahForm, TDAH_ITEMS.length);
+  const answered = answers.filter(a => a !== null).length;
+  tdahProgressFill.style.width = (answered / TDAH_ITEMS.length * 100) + '%';
+  tdahProgressLabel.textContent = `Question ${answered} / ${TDAH_ITEMS.length}`;
+  tdahSubmit.disabled = answered < TDAH_ITEMS.length;
+}
+buildQuiz(TDAH_ITEMS, LIKERT5, tdahForm, 'tdah', tdahProgress);
+
+function tdahBand(score){
+  // score total sur 96 (24 items x 4)
+  if(score <= 28) return {label:"Peu de signes rapportés", cls:"band-low",
+    text:"Vos réponses indiquent peu de difficultés attentionnelles ou d'hyperactivité/impulsivité dans votre quotidien actuel. Cela ne remplace pas un avis professionnel si une inquiétude persiste."};
+  if(score <= 54) return {label:"Quelques signes, à surveiller", cls:"band-mid",
+    text:"Plusieurs signes reviennent régulièrement dans vos réponses. Cela n'indique pas forcément un TDAH, mais peut valoir la peine d'en discuter avec un professionnel, surtout si ces difficultés existent depuis longtemps et gênent votre quotidien."};
+  return {label:"Signes nombreux et fréquents", cls:"band-high",
+    text:"Un grand nombre de signes ressortent fortement de vos réponses. Cela ne constitue pas un diagnostic, mais une évaluation par un professionnel de santé (médecin, psychiatre, neuropsychologue) est recommandée pour approfondir ce que vous vivez."};
+}
+function tdahSubBand(score){
+  // sous-échelle sur 48 (12 items x 4)
+  if(score <= 14) return {label:"Faible", cls:"band-low"};
+  if(score <= 27) return {label:"Modéré", cls:"band-mid"};
+  return {label:"Élevé", cls:"band-high"};
+}
+function tdahSubscales(answers){
+  const subs = {};
+  TDAH_ITEMS.forEach((item, i) => {
+    subs[item.category] = (subs[item.category] || 0) + answers[i];
+  });
+  return subs;
+}
+function renderSubscaleBars(subs, labels, maxPerSub){
+  return Object.keys(subs).map(cat => {
+    const val = subs[cat];
+    const pct = Math.round(val / maxPerSub * 100);
+    return `
+      <div style="margin-bottom:.8rem">
+        <div style="display:flex;justify-content:space-between;font-size:.82rem;margin-bottom:.25rem">
+          <span>${labels[cat]}</span>
+          <span style="font-family:'IBM Plex Mono',monospace;color:var(--ink-soft)">${val} / ${maxPerSub}</span>
+        </div>
+        <div class="progress-track" style="margin:0"><div class="progress-fill" style="width:${pct}%"></div></div>
+      </div>`;
+  }).join('');
+}
+
+tdahSubmit.addEventListener('click', () => {
+  const answers = getAnswers(tdahForm, TDAH_ITEMS.length);
+  if(answers.includes(null)) return;
+  const score = answers.reduce((a,b) => a+b, 0);
+  localStorage.setItem('preeval_tdah', JSON.stringify({score, max: TDAH_ITEMS.length*4, answers, date: new Date().toISOString()}));
+  showTdahResult(score, answers);
+});
+
+function showTdahResult(score, answers){
+  const band = tdahBand(score);
+  const subs = tdahSubscales(answers);
+  const box = document.getElementById('tdah-result');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <span class="eyebrow">Résultat</span>
+    <div class="score-block">
+      <div class="score-dial"><span class="val">${score}</span><span class="max">/ ${TDAH_ITEMS.length*4}</span></div>
+      <div>
+        <span class="band-tag ${band.cls}">${band.label}</span>
+        <p style="margin:0">${band.text}</p>
+      </div>
+    </div>
+    <div style="margin-top:1.4rem">
+      <span class="eyebrow">Détail par sous-échelle</span>
+      ${renderSubscaleBars(subs, TDAH_CATEGORY_LABELS, 48)}
+    </div>
+    <div class="callout" style="margin-top:1.2rem">
+      <p style="margin-bottom:0">Ce score est enregistré localement. Retrouvez-le dans l'onglet <b>Mes résultats</b>, avec un résumé imprimable à apporter en consultation.</p>
+    </div>
+  `;
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.getElementById('tdah-reset').addEventListener('click', () => {
+  tdahForm.reset();
+  tdahProgress();
+  document.getElementById('tdah-result').style.display = 'none';
+  localStorage.removeItem('preeval_tdah');
+});
+
+/* ---------- TSA quiz wiring ---------- */
+const tsaForm = document.getElementById('tsa-form');
+const tsaSubmit = document.getElementById('tsa-submit');
+const tsaProgressFill = document.getElementById('tsa-progress-fill');
+const tsaProgressLabel = document.getElementById('tsa-progress-label');
+
+function tsaProgress(){
+  const answers = getAnswers(tsaForm, TSA_ITEMS.length);
+  const answered = answers.filter(a => a !== null).length;
+  tsaProgressFill.style.width = (answered / TSA_ITEMS.length * 100) + '%';
+  tsaProgressLabel.textContent = `Question ${answered} / ${TSA_ITEMS.length}`;
+  tsaSubmit.disabled = answered < TSA_ITEMS.length;
+}
+buildQuiz(TSA_ITEMS, TSA_OPTIONS, tsaForm, 'tsa', tsaProgress);
+
+function tsaScoreFromAnswers(answers){
+  // option index 0,1 = "d'accord" side ; 2,3 = "pas d'accord" side
+  let score = 0;
+  answers.forEach((optIndex, i) => {
+    const agreed = optIndex <= 1;
+    const item = TSA_ITEMS[i];
+    if((item.autismSide === "agree" && agreed) || (item.autismSide === "disagree" && !agreed)){
+      score += 1;
+    }
+  });
+  return score;
+}
+
+function tsaBand(score){
+  // score total sur 24
+  if(score <= 7) return {label:"Peu de signes rapportés", cls:"band-low",
+    text:"Vos réponses indiquent peu de traits associés au spectre de l'autisme dans les domaines explorés ici."};
+  if(score <= 13) return {label:"Quelques signes, à surveiller", cls:"band-mid",
+    text:"Certains traits reviennent dans vos réponses. Cela ne suffit pas à conclure, mais peut mériter d'être exploré avec un professionnel si ces traits ont un impact sur votre quotidien."};
+  return {label:"Signes nombreux", cls:"band-high",
+    text:"Un nombre important de traits associés au spectre de l'autisme ressort de vos réponses. Cela ne constitue pas un diagnostic, mais une orientation vers un professionnel spécialisé (psychiatre, équipe pluridisciplinaire, éventuellement un Centre Ressources Autisme) est une piste raisonnable."};
+}
+function tsaSubscales(answers){
+  const subs = {};
+  TSA_ITEMS.forEach((item, i) => {
+    const optIndex = answers[i];
+    const agreed = optIndex <= 1;
+    const pt = ((item.autismSide === "agree" && agreed) || (item.autismSide === "disagree" && !agreed)) ? 1 : 0;
+    subs[item.category] = (subs[item.category] || 0) + pt;
+  });
+  return subs;
+}
+
+tsaSubmit.addEventListener('click', () => {
+  const answers = getAnswers(tsaForm, TSA_ITEMS.length);
+  if(answers.includes(null)) return;
+  const score = tsaScoreFromAnswers(answers);
+  localStorage.setItem('preeval_tsa', JSON.stringify({score, max: TSA_ITEMS.length, answers, date: new Date().toISOString()}));
+  showTsaResult(score, answers);
+});
+
+function showTsaResult(score, answers){
+  const band = tsaBand(score);
+  const subs = tsaSubscales(answers);
+  const box = document.getElementById('tsa-result');
+  box.style.display = 'block';
+  box.innerHTML = `
+    <span class="eyebrow">Résultat</span>
+    <div class="score-block">
+      <div class="score-dial"><span class="val">${score}</span><span class="max">/ ${TSA_ITEMS.length}</span></div>
+      <div>
+        <span class="band-tag ${band.cls}">${band.label}</span>
+        <p style="margin:0">${band.text}</p>
+      </div>
+    </div>
+    <div style="margin-top:1.4rem">
+      <span class="eyebrow">Détail par sous-domaine</span>
+      ${renderSubscaleBars(subs, TSA_CATEGORY_LABELS, 4)}
+    </div>
+    <div class="callout" style="margin-top:1.2rem">
+      <p style="margin-bottom:0">Ce score est enregistré localement. Retrouvez-le dans l'onglet <b>Mes résultats</b>, avec un résumé imprimable à apporter en consultation.</p>
+    </div>
+  `;
+  box.scrollIntoView({behavior:'smooth', block:'nearest'});
+}
+
+document.getElementById('tsa-reset').addEventListener('click', () => {
+  tsaForm.reset();
+  tsaProgress();
+  document.getElementById('tsa-result').style.display = 'none';
+  localStorage.removeItem('preeval_tsa');
+});
+
+/* ============================================================
+   PAGE RÉSULTATS
+   ============================================================ */
+function renderResults(){
+  const tdahData = JSON.parse(localStorage.getItem('preeval_tdah') || 'null');
+  const tsaData = JSON.parse(localStorage.getItem('preeval_tsa') || 'null');
+
+  const tdahBox = document.getElementById('res-tdah-summary');
+  const tsaBox = document.getElementById('res-tsa-summary');
+
+  if(tdahData){
+    const band = tdahBand(tdahData.score);
+    const subs = tdahSubscales(tdahData.answers);
+    tdahBox.innerHTML = `
+      <span class="eyebrow">Questionnaire TDAH — ${new Date(tdahData.date).toLocaleDateString('fr-FR')}</span>
+      <div class="score-block">
+        <div class="score-dial"><span class="val">${tdahData.score}</span><span class="max">/ ${tdahData.max}</span></div>
+        <div><span class="band-tag ${band.cls}">${band.label}</span></div>
+      </div>
+      <div style="margin-top:1.2rem">${renderSubscaleBars(subs, TDAH_CATEGORY_LABELS, 48)}</div>`;
+  } else {
+    tdahBox.innerHTML = `<span class="eyebrow">Questionnaire TDAH</span><p class="empty-note">Pas encore complété.</p>`;
+  }
+
+  if(tsaData){
+    const band = tsaBand(tsaData.score);
+    const subs = tsaSubscales(tsaData.answers);
+    tsaBox.innerHTML = `
+      <span class="eyebrow">Questionnaire TSA — ${new Date(tsaData.date).toLocaleDateString('fr-FR')}</span>
+      <div class="score-block">
+        <div class="score-dial"><span class="val">${tsaData.score}</span><span class="max">/ ${tsaData.max}</span></div>
+        <div><span class="band-tag ${band.cls}">${band.label}</span></div>
+      </div>
+      <div style="margin-top:1.2rem">${renderSubscaleBars(subs, TSA_CATEGORY_LABELS, 4)}</div>`;
+  } else {
+    tsaBox.innerHTML = `<span class="eyebrow">Questionnaire TSA</span><p class="empty-note">Pas encore complété.</p>`;
+  }
+
+  const out = document.getElementById('summary-output');
+  if(!tdahData && !tsaData){
+    out.textContent = "Complétez au moins un des deux questionnaires pour générer ce résumé.";
+    return;
+  }
+  let lines = [];
+  lines.push("RÉSUMÉ DE PRÉ-ÉVALUATION — À DISCUTER AVEC UN PROFESSIONNEL DE SANTÉ");
+  lines.push("Généré le " + new Date().toLocaleDateString('fr-FR'));
+  lines.push("");
+  if(tdahData){
+    const band = tdahBand(tdahData.score);
+    const subs = tdahSubscales(tdahData.answers);
+    lines.push(`TDAH — score global ${tdahData.score}/${tdahData.max} (${band.label})`);
+    Object.keys(subs).forEach(cat => {
+      lines.push(`  · ${TDAH_CATEGORY_LABELS[cat]} : ${subs[cat]}/48 (${tdahSubBand(subs[cat]).label})`);
+    });
+    lines.push("");
+  }
+  if(tsaData){
+    const band = tsaBand(tsaData.score);
+    const subs = tsaSubscales(tsaData.answers);
+    lines.push(`TSA — score global ${tsaData.score}/${tsaData.max} (${band.label})`);
+    Object.keys(subs).forEach(cat => {
+      lines.push(`  · ${TSA_CATEGORY_LABELS[cat]} : ${subs[cat]}/4`);
+    });
+    lines.push("");
+  }
+  lines.push("");
+  lines.push("Ce résumé provient d'un auto-questionnaire non officiel et non validé cliniquement.");
+  lines.push("Il ne pose pas de diagnostic et sert uniquement de point de départ pour un entretien clinique.");
+  out.textContent = lines.join("\n");
+}
+
+document.getElementById('print-btn').addEventListener('click', () => window.print());
+
+document.getElementById('clear-all-btn').addEventListener('click', () => {
+  if(!confirm("Effacer toutes vos réponses et résultats enregistrés dans ce navigateur ?")) return;
+  localStorage.removeItem('preeval_tdah');
+  localStorage.removeItem('preeval_tsa');
+  tdahForm.reset(); tsaForm.reset();
+  tdahProgress(); tsaProgress();
+  document.getElementById('tdah-result').style.display = 'none';
+  document.getElementById('tsa-result').style.display = 'none';
+  renderResults();
+});
+
+/* Restore previous results view on load if data exists */
+renderResults();
+</script>
+</body>
+</html>
